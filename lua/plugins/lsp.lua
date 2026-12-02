@@ -42,13 +42,6 @@ local telescopeOpts = {
     prompt_position = 'top',
   },
 }
-vim.keymap.set('n', '<leader>gr', function()
-  telescope.lsp_references(vim.deepcopy(telescopeOpts))
-end, { desc = 'LSP References' })
-
-vim.keymap.set('n', '<leader>gd', function()
-  telescope.lsp_definitions(vim.deepcopy(telescopeOpts))
-end, { desc = 'LSP Definitions' })
 
 vim.keymap.set('n', '<leader>q', function()
   telescope.diagnostics(telescopeThemes.get_ivy {
@@ -58,10 +51,18 @@ vim.keymap.set('n', '<leader>q', function()
   })
 end, { desc = 'LSP Error List' })
 
+vim.keymap.set('n', 'grr', function()
+  telescope.lsp_references(vim.deepcopy(telescopeOpts))
+end, { desc = 'LSP References' })
+
+vim.keymap.set('n', 'grd', function()
+  telescope.lsp_definitions(vim.deepcopy(telescopeOpts))
+end, { desc = 'LSP Definitions' })
+
+vim.keymap.set('n', 'gri', vim.lsp.buf.implementation, { desc = 'LSP implementation' })
+vim.keymap.set('n', 'grn', vim.lsp.buf.rename, { desc = 'LSP Rename' })
+vim.keymap.set('n', 'gra', vim.lsp.buf.code_action, { desc = 'LSP Action' })
 vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'LSP Hover' })
-vim.keymap.set('n', '<leader>gi', vim.lsp.buf.implementation, { desc = 'LSP implementation' })
-vim.keymap.set('n', '<leader>gn', vim.lsp.buf.rename, { desc = 'LSP Rename' })
-vim.keymap.set('n', '<leader>ga', vim.lsp.buf.code_action, { desc = 'LSP Action' })
 
 vim.keymap.set('n', '<leader>f', function()
   require('conform').format { async = true }
