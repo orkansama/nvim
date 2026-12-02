@@ -8,7 +8,9 @@ return {
       threshold = 10,
       count_pinned = true,
       close_command = function(bufnr)
-        vim.api.nvim_buf_delete(bufnr, {})
+        if vim.bo[bufnr].buftype ~= 'terminal' then
+          vim.api.nvim_buf_delete(bufnr, {})
+        end
       end,
       close_buffers_with_windows = false,
     }
