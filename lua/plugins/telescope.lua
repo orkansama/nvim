@@ -4,13 +4,24 @@ return {
     version = '*',
     dependencies = {
       'nvim-lua/plenary.nvim',
+      'nvim-telescope/telescope-frecency.nvim',
       { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
     },
     config = function()
-      require('telescope').setup {
-        extensions = { 'fzf' },
+      local telescope = require 'telescope'
+
+      telescope.setup {
+        extensions = {
+          fzf = {},
+          frecency = {
+            matcher = 'fuzzy',
+            hide_current_buffer = true,
+            show_unindexed = false,
+          },
+        },
       }
-      require('telescope').load_extension('fzf')
+      telescope.load_extension 'fzf'
+      telescope.load_extension 'frecency'
 
       local builtin = require 'telescope.builtin'
       local sorter = require 'telescope.sorters'
@@ -22,9 +33,7 @@ return {
       vim.keymap.set('n', '<leader>sb', builtin.current_buffer_fuzzy_find, { desc = 'Search Current Buffer' })
 
       vim.keymap.set('n', '<leader>sr', function()
-        builtin.oldfiles(themes.get_dropdown {
-          only_cwd = true,
-        })
+        vim.cmd ':Telescope frecency workspace=CWD theme=dropdown'
       end, { desc = 'Search Recent Files' })
 
       vim.keymap.set('n', '<leader>sm', builtin.treesitter, { desc = 'Treesitter symbols' })
