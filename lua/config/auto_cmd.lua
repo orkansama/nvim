@@ -67,3 +67,17 @@ vim.api.nvim_create_autocmd('VimResized', {
     vim.cmd 'silent! wincmd ='
   end,
 })
+
+-- joinked from nvim/4906/usr/share/nvim/runtime/doc/map.txt
+vim.api.nvim_create_user_command('TrimTrailingWhitespace', function(opts)
+  local line1 = opts.line1
+  local line2 = opts.line2
+  local buf = vim.api.nvim_get_current_buf()
+  local lines = vim.api.nvim_buf_get_lines(buf, line1 - 1, line2, false)
+
+  local new_lines = {}
+  for i, line in ipairs(lines) do
+    new_lines[i] = string.gsub(line, '%s+$', '')
+  end
+  vim.api.nvim_buf_set_lines(buf, line1 - 1, line2, false, new_lines)
+end, { nargs = '?', range = '%', addr = 'lines', preview = trim_space_preview })

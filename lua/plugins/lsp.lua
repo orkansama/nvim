@@ -66,6 +66,7 @@ vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'LSP Hover' })
 
 vim.keymap.set('n', '<leader>f', function()
   require('conform').format { async = true }
+  vim.cmd 'TrimTrailingWhitespace'
 end)
 
 -- Misc
