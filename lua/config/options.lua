@@ -30,4 +30,8 @@ vim.opt.showtabline = 2
 
 vim.opt.swapfile = false
 
+vim.opt.autoread = true
+
+vim.opt.updatetime = 300
+
 vim.loader.enable()
