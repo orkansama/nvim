@@ -50,21 +50,9 @@ local plugins = {
         vim.g.gitblame_message_when_not_committed = 'Not Commited Yet'
         vim.g.gitblame_display_virtual_text = 0
         vim.g.gitblame_delay = 1
-        vim.g.gitblame_message_template =  '<author> (<date>)'
+        vim.g.gitblame_message_template = '<author> (<date>)'
       end,
     },
-  },
-  {
-    'orkansama/simple-file-compare.nvim',
-    dependencies = {
-      'folke/snacks.nvim',
-    },
-    config = function()
-      local simpleFileCompare = require 'simple-file-compare'
-      simpleFileCompare.setup {
-        mode = 'snacks',
-      }
-    end,
   },
 }
 
@@ -72,8 +60,31 @@ vim.keymap.set({ 'n' }, '<leader>zl', '<cmd>GitLineage <CR>', { desc = 'View Lin
 vim.keymap.set({ 'v' }, '<leader>zl', ':GitLineage<CR>', { desc = 'Git Line History' })
 vim.keymap.set('n', '<leader>zh', '<cmd>%GitLineage<CR>', { desc = 'Git File History' })
 
-vim.keymap.set({ 'n' }, '<leader>zb', '<cmd>:FileCompareOpen<CR>', { desc = 'Open Branch Comparison' })
-vim.keymap.set({ 'n' }, '<leader>zc', '<cmd>:FileCompareClose<CR>', { desc = 'Close Branch Comparison' })
+vim.keymap.set({ 'n' }, '<leader>zb', function()
+  local outputTable = vim.fn.systemlist 'git branch'
+  local snacks = require 'snacks'
+  snacks.picker.select(outputTable, {
+    prompt = ' Select Branch',
+  }, function(value)
+    if value == nil then
+      return vim.notify('No Branch, aborting', 3)
+    end
+    local selectedActiveBranch = vim.startswith(value, '*')
+    if selectedActiveBranch then
+      return vim.notify('Cant compare with active branch', 3)
+    else
+      vim.cmd('Gitsigns diffthis ' .. value)
+    end
+  end)
+end, { desc = 'Open Branch Comparison' })
+
+vim.keymap.set({ 'n' }, '<leader>zc', function()
+  for _, buffer in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.api.nvim_buf_get_name(buffer):find 'gitsigns' then
+      vim.api.nvim_buf_delete(buffer, { force = true })
+    end
+  end
+end, { desc = 'Close Branch Comparison' })
 
 vim.keymap.set('n', '+h', function()
   vim.cmd 'Gitsigns nav_hunk next'
