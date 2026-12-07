@@ -23,6 +23,7 @@ return {
           snippet_indicator = '~',
         },
         scrollbar = false,
+        scrolloff = 5,
       },
     },
 
