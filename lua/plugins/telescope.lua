@@ -45,9 +45,11 @@ return {
         }
       end, { desc = 'Treesitter symbols by line number' })
 
-      vim.keymap.set('n', '<leader>sg', function()
+      vim.keymap.set('n', '<leader>sG', function()
         builtin.live_grep { additional_args = { '--fixed-strings' } }
-      end, { desc = 'Search Live Grep' })
+      end, { desc = 'Search Live Grep exact string' })
+
+      vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = 'Search Live Grep' })
 
       vim.keymap.set('n', '<leader>sh', function()
         builtin.help_tags(themes.get_dropdown())
