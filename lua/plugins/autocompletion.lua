@@ -13,9 +13,6 @@ return {
     completion = {
       documentation = {
         auto_show = true,
-        window = {
-          border = 'rounded',
-        },
       },
       menu = {
         draw = {
@@ -25,7 +22,6 @@ return {
           },
           snippet_indicator = '~',
         },
-        border = 'single',
         scrollbar = false,
       },
     },
@@ -33,6 +29,9 @@ return {
     sources = {
       default = { 'lsp', 'path', 'snippets', 'buffer' },
       min_keyword_length = 3,
+      providers = {
+        lsp = { fallbacks = {} },
+      },
     },
     cmdline = {
       enabled = false,
