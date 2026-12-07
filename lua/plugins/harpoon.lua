@@ -1,7 +1,7 @@
 return {
   'theprimeagen/harpoon',
   config = function()
-    vim.keymap.set({'n', 'v'}, '<leader>h', '<cmd>:lua require("harpoon.ui").toggle_quick_menu()<CR>')
+    vim.keymap.set({'n', 'v'}, '<leader>h', '<cmd>:lua require("harpoon.ui").toggle_quick_menu()<CR>gg')
     vim.keymap.set({'n', 'v'}, '<leader>a', '<cmd>:lua require("harpoon.mark").add_file()<CR>')
 
     vim.keymap.set({'n', 'v'}, '<leader>1', '<cmd>:lua require("harpoon.ui").nav_file(1)<CR>')
