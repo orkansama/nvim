@@ -35,3 +35,5 @@ vim.opt.autoread = true
 vim.opt.updatetime = 300
 
 vim.loader.enable()
+
+vim.opt.winborder = "rounded"
