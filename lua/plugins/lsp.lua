@@ -9,18 +9,6 @@ local plugins = {
     opts = {},
   },
   {
-    'stevearc/conform.nvim',
-    config = function()
-      local conform = require 'conform'
-      conform.setup {
-        formatters_by_ft = {
-          lua = { 'stylua' },
-          cs = { lsp_format = 'prefer', name = 'roslyn_ls' },
-        },
-      }
-    end,
-  },
-  {
     'folke/snacks.nvim',
     opts = {
       picker = { enabled = true },
@@ -66,7 +54,7 @@ vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'LSP Hover' })
 
 vim.keymap.set('n', '<leader>f', function()
   vim.cmd 'TrimTrailingWhitespace'
-  require('conform').format { async = true }
+  vim.lsp.buf.format()
 end)
 
 -- Misc
