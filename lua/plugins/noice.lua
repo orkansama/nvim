@@ -23,10 +23,10 @@ return {
     },
     health = { checker = false },
     messages = {
-      enabled = true,
+      enabled = false,
       view_search = false,
     },
-    popupmenu = { enabled = true },
+    popupmenu = { enabled = false },
     notify = { enabled = false },
     presets = {
       bottom_search = false,

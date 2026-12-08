@@ -34,9 +34,6 @@ return {
         lsp = { fallbacks = {} },
       },
     },
-    cmdline = {
-      enabled = false,
-    },
 
     fuzzy = { implementation = 'prefer_rust_with_warning' },
   },
