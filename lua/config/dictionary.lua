@@ -13,5 +13,3 @@ vim.keymap.set('n', '<leader>z2', function()
     vim.opt.spelllang = { 'de_de' }
   end
 end, { desc = 'Change Dictionary to german' })
-
-vim.keymap.set('n', '<leader>za', 'z=', { desc = 'Change Dictionary to german' })
