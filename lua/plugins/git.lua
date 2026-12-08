@@ -35,6 +35,7 @@ local plugins = {
     'LionyxML/gitlineage.nvim',
     config = function()
       require('gitlineage').setup {
+        keymap = false,
         keys = {
           next_commit = '+h',
           prev_commit = 'üh',
@@ -56,11 +57,11 @@ local plugins = {
   },
 }
 
-vim.keymap.set({ 'n' }, '<leader>zl', '<cmd>GitLineage <CR>', { desc = 'View Line History' })
-vim.keymap.set({ 'v' }, '<leader>zl', ':GitLineage<CR>', { desc = 'Git Line History' })
-vim.keymap.set('n', '<leader>zh', '<cmd>%GitLineage<CR>', { desc = 'Git File History' })
+vim.keymap.set({ 'n' }, '<leader>gl', '<cmd>GitLineage <CR>', { desc = 'View Line History' })
+vim.keymap.set({ 'v' }, '<leader>gl', ':GitLineage<CR>', { desc = 'Git Line History' })
+vim.keymap.set('n', '<leader>gh', '<cmd>%GitLineage<CR>', { desc = 'Git File History' })
 
-vim.keymap.set({ 'n' }, '<leader>zb', function()
+vim.keymap.set({ 'n' }, '<leader>gb', function()
   local outputTable = vim.fn.systemlist 'git branch'
   local snacks = require 'snacks'
   snacks.picker.select(outputTable, {
@@ -78,7 +79,7 @@ vim.keymap.set({ 'n' }, '<leader>zb', function()
   end)
 end, { desc = 'Open Branch Comparison' })
 
-vim.keymap.set({ 'n' }, '<leader>zc', function()
+vim.keymap.set({ 'n' }, '<leader>gc', function()
   for _, buffer in ipairs(vim.api.nvim_list_bufs()) do
     if vim.api.nvim_buf_get_name(buffer):find 'gitsigns' then
       vim.api.nvim_buf_delete(buffer, { force = true })
