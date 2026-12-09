@@ -10,7 +10,7 @@ local plugins = {
           delete = { text = '-' },
           topdelete = { text = '‾' },
           changedelete = { text = '~' },
-          untracked = { text = '┆' },
+          untracked = { text = '?' },
         },
         signs_staged = {
           add = { text = '+' },
@@ -18,7 +18,7 @@ local plugins = {
           delete = { text = '-' },
           topdelete = { text = '‾' },
           changedelete = { text = '~' },
-          untracked = { text = '┆' },
+          untracked = { text = '?' },
         },
         watch_gitdir = {
           enable = true,
