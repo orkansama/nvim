@@ -20,6 +20,13 @@ return {
         end
       end
 
+      function DictionaryIsActive()
+        return vim.o.spell
+      end
+      function DictionaryIsInactive()
+        return not vim.o.spell
+      end
+
       function dap_ui_attached()
         if not package.loaded.dap then
           return false
@@ -67,8 +74,22 @@ return {
           },
           lualine_y = {
             { 'macro_recording' },
-            { get_last_search_from_register, icon = { ' =' }, color = { fg = '#a6e3a1', gui = 'bold' } },
-            { 'searchcount', color = { fg = '#a6e3a1', gui = 'bold' }, padding = { left = 0 } },
+            { get_last_search_from_register, color = { fg = '#cba6f7', gui = 'bold' } },
+            { 'searchcount', color = { fg = '#cba6f7', gui = 'bold' }, padding = { left = 0 } },
+            {
+              function()
+                return '󱓳'
+              end,
+              cond = DictionaryIsActive,
+              color = { fg = '#a6e3a1' },
+            },
+            {
+              function()
+                return '󰪗'
+              end,
+              cond = DictionaryIsInactive,
+              color = { fg = '#f38ba8' },
+            },
             {
               'lsp_status',
               icon = '',
