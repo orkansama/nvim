@@ -1,17 +1,16 @@
 return {
   'theprimeagen/harpoon',
+  branch = 'harpoon2',
+  dependencies = { 'nvim-lua/plenary.nvim' },
   config = function()
-    vim.keymap.set({'n', 'v'}, '<leader>h', '<cmd>:lua require("harpoon.ui").toggle_quick_menu()<CR>gg')
-    vim.keymap.set({'n', 'v'}, '<leader>a', '<cmd>:lua require("harpoon.mark").add_file()<CR>')
+    local harpoon = require('harpoon')
+    harpoon:setup()
 
-    vim.keymap.set({'n', 'v'}, '<leader>1', '<cmd>:lua require("harpoon.ui").nav_file(1)<CR>')
-    vim.keymap.set({'n', 'v'}, '<leader>2', '<cmd>:lua require("harpoon.ui").nav_file(2)<CR>')
-    vim.keymap.set({'n', 'v'}, '<leader>3', '<cmd>:lua require("harpoon.ui").nav_file(3)<CR>')
-    vim.keymap.set({'n', 'v'}, '<leader>4', '<cmd>:lua require("harpoon.ui").nav_file(4)<CR>')
-    vim.keymap.set({'n', 'v'}, '<leader>5', '<cmd>:lua require("harpoon.ui").nav_file(5)<CR>')
-    vim.keymap.set({'n', 'v'}, '<leader>6', '<cmd>:lua require("harpoon.ui").nav_file(6)<CR>')
-    vim.keymap.set({'n', 'v'}, '<leader>7', '<cmd>:lua require("harpoon.ui").nav_file(7)<CR>')
-    vim.keymap.set({'n', 'v'}, '<leader>8', '<cmd>:lua require("harpoon.ui").nav_file(8)<CR>')
-    vim.keymap.set({'n', 'v'}, '<leader>9', '<cmd>:lua require("harpoon.ui").nav_file(9)<CR>')
+    vim.keymap.set({'n', 'v'}, '<leader>h', function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)
+    vim.keymap.set({'n', 'v'}, '<leader>a', function() harpoon:list():add() end)
+
+    for i = 1, 9 do
+      vim.keymap.set({'n', 'v'}, '<leader>' .. i, function() harpoon:list():select(i) end)
+    end
   end,
 }
