@@ -1,4 +1,18 @@
-require('vim._core.ui2').enable {}
+require('vim._core.ui2').enable {
+  enable = true,
+  msg = {
+    targets = 'cmd',
+    dialog = {
+      height = 0.5,
+    },
+    msg = {
+      height = 0.5,
+    },
+    pager = {
+      height = 0.999,
+    },
+  },
+}
 
 vim.opt.tabstop = 4
 
@@ -38,4 +52,4 @@ vim.opt.updatetime = 300
 
 vim.loader.enable()
 
-vim.opt.winborder = "rounded"
+vim.opt.winborder = 'rounded'
