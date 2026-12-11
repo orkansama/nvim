@@ -56,3 +56,5 @@ vim.opt.winborder = 'rounded'
 
 vim.o.spell = true
 vim.opt.spelllang = { 'de_de' }
+
+vim.opt.spellsuggest = "best,9"
