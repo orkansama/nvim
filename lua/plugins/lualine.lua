@@ -23,8 +23,13 @@ return {
       function DictionaryIsActive()
         return vim.o.spell
       end
+
       function DictionaryIsInactive()
         return not vim.o.spell
+      end
+
+      function GetCurrentSpellLang()
+        return vim.bo.spelllang
       end
 
       function dap_ui_attached()
@@ -89,6 +94,12 @@ return {
               end,
               cond = DictionaryIsInactive,
               color = { fg = '#f38ba8' },
+            },
+            {
+              GetCurrentSpellLang,
+              cond = DictionaryIsActive,
+              color = { fg = '#a6e3a1' },
+              padding = { left = 0, right = 0 },
             },
             {
               'lsp_status',

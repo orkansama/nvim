@@ -53,3 +53,6 @@ vim.opt.updatetime = 300
 vim.loader.enable()
 
 vim.opt.winborder = 'rounded'
+
+vim.o.spell = true
+vim.opt.spelllang = { 'de_de' }
