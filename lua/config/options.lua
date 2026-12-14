@@ -75,4 +75,3 @@ vim.api.nvim_create_autocmd('TermOpen', {
 })
 
 vim.opt.spelllang = { 'de_de' }
-vim.opt.spellsuggest = 'best,9'
