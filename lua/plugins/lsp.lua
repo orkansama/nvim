@@ -8,12 +8,6 @@ local plugins = {
     },
     opts = {},
   },
-  {
-    'folke/snacks.nvim',
-    opts = {
-      picker = { enabled = true },
-    },
-  },
 }
 
 if vim.fn.getcwd():find('api', 1, true) then
