@@ -54,7 +54,25 @@ vim.loader.enable()
 
 vim.opt.winborder = 'rounded'
 
-vim.o.spell = true
-vim.opt.spelllang = { 'de_de' }
+local dictionary_languages = {
+  'markdown',
+  'text',
+  'gitcommit',
+  '',
+}
+vim.api.nvim_create_autocmd('BufWinEnter', {
+  callback = function()
+    if vim.tbl_contains(dictionary_languages, vim.bo.filetype) and vim.bo.buftype ~= 'terminal' then
+      vim.opt_local.spell = true
+    end
+  end,
+})
 
-vim.opt.spellsuggest = "best,9"
+vim.api.nvim_create_autocmd('TermOpen', {
+  callback = function()
+    vim.opt_local.spell = false
+  end,
+})
+
+vim.opt.spelllang = { 'de_de' }
+vim.opt.spellsuggest = 'best,9'
