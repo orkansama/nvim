@@ -41,7 +41,10 @@ vim.keymap.set('n', 'grd', function()
   telescope.lsp_definitions(vim.deepcopy(telescopeOpts))
 end, { desc = 'LSP Definitions' })
 
-vim.keymap.set('n', 'gri', vim.lsp.buf.implementation, { desc = 'LSP implementation' })
+vim.keymap.set('n', 'gri', function()
+  telescope.lsp_implementations(vim.deepcopy(telescopeOpts))
+end, { desc = 'LSP implementation' })
+
 vim.keymap.set('n', 'grn', vim.lsp.buf.rename, { desc = 'LSP Rename' })
 vim.keymap.set('n', 'gra', vim.lsp.buf.code_action, { desc = 'LSP Action' })
 vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'LSP Hover' })
