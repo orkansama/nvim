@@ -10,10 +10,6 @@ local plugins = {
   },
 }
 
-if vim.fn.getcwd():find('api', 1, true) then
-  vim.keymap.set('n', '<C-b>', '<cmd>Dotnet build default quickfix<CR>', { desc = 'dotnet build' })
-end
-
 local telescope = require 'telescope.builtin'
 local telescopeThemes = require 'telescope.themes'
 
