@@ -55,10 +55,19 @@ return {
         vim.cmd 'normal! zz'
       end, { desc = 'Tresitter: Prev Class' })
 
+      vim.api.nvim_create_autocmd('FileType', {
+        pattern = 'cs',
+        callback = function(ev)
+          vim.keymap.set({ 'x', 'o' }, 'av', function()
+            vim.fn.search(';', 'c')
+            require('vim.treesitter._select').select_parent(vim.v.count1)
+          end, { buffer = ev.buf, desc = 'Around C# Node' })
+        end,
+      })
+
       vim.keymap.set({ 'x', 'o' }, 'av', function()
-        vim.fn.search ';'
-        require('vim.treesitter._select').select_parent(vim.v.count1)
-      end, { desc = 'Around C# Node' })
+        require('nvim-treesitter-textobjects.select').select_textobject('@statement.outer', 'textobjects')
+      end, { desc = 'Around Statement' })
     end,
   },
 }
