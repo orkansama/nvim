@@ -7,8 +7,14 @@ return {
       end
     end
 
+    local function readKeyTwo()
+      for line in io.lines(vim.fn.expand '~/.key2') do
+        return line
+      end
+    end
+
     require('minuet').setup {
-      provider = 'gemini',
+      provider = 'openai_fim_compatible',
       virtualtext = {
         auto_trigger_ft = {},
         keymap = {
@@ -32,6 +38,20 @@ return {
             },
           },
         },
+        openai_fim_compatible = {
+          api_key = readKeyTwo,
+          name = 'deepseek',
+          optional = {
+            max_tokens = 256,
+            top_p = 0.9,
+            stop = { '\n\n' },
+          },
+        },
+      },
+
+      presets = {
+        gemini = { provider = 'gemini' },
+        deepseek = { provider = 'openai_fim_compatible' },
       },
     }
   end,
