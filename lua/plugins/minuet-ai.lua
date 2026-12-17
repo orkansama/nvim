@@ -2,15 +2,14 @@ return {
   'milanglacier/minuet-ai.nvim',
   config = function()
     local function readKey()
-      for line in io.lines(vim.fn.expand '~/.claudekey') do
+      for line in io.lines(vim.fn.expand '~/.key') do
         return line
       end
     end
 
     require('minuet').setup {
-      provider = 'claude',
+      provider = 'gemini',
       virtualtext = {
-        debounce = 0,
         auto_trigger_ft = {},
         keymap = {
           accept = '<C-y>',
@@ -19,17 +18,19 @@ return {
           prev = 'üy',
         },
       },
+
       provider_options = {
-        claude = {
-          max_tokens = 256,
-          model = 'claude-haiku-5-5',
+        gemini = {
+          model = 'gemini-3.1-flash-lite',
           stream = true,
           api_key = readKey,
-          end_point = 'https://api.anthropic.com/v1/messages',
+          end_point = 'https://generativelanguage.googleapis.com/v1beta/models',
           optional = {
-            thinking = { type = 'disabled' },
+            generationConfig = {
+              maxOutputTokens = 256,
+              thinkingConfig = { thinkingLevel = 'minimal' },
+            },
           },
-          transform = {},
         },
       },
     }
