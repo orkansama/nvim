@@ -52,6 +52,8 @@ vim.loader.enable()
 
 vim.opt.winborder = 'rounded'
 
+vim.opt.showmode = true
+
 local dictionary_languages = {
   'markdown',
   'text',

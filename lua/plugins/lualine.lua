@@ -42,6 +42,8 @@ return {
       end
 
       local git_blame = require 'gitblame'
+      local cattpuccinPalette = require('catppuccin.palettes').get_palette()
+
       require('lualine').setup {
         options = {
           component_separators = '',
@@ -66,39 +68,38 @@ return {
               cond = dap_ui_attached,
               color = 'lualine_c_normal',
             },
-            { 'mode', separator = { left = '', right = '' }, right_padding = 2 },
           },
           lualine_b = {
-            { 'branch' },
+            { 'branch', separator = { left = '', right = '' } },
           },
           lualine_c = {
             '%=',
           },
           lualine_x = {
-            { git_blame.get_current_blame_text, cond = git_blame.is_blame_text_available, color = { fg = 'white' } },
+            { git_blame.get_current_blame_text, cond = git_blame.is_blame_text_available, color = { fg = cattpuccinPalette.text } },
           },
           lualine_y = {
             { 'macro_recording' },
-            { get_last_search_from_register, color = { fg = '#cba6f7', gui = 'bold' } },
-            { 'searchcount', color = { fg = '#cba6f7', gui = 'bold' }, padding = { left = 0 } },
+            { get_last_search_from_register, color = { fg = cattpuccinPalette.mauve, gui = 'bold' } },
+            { 'searchcount', color = { fg = cattpuccinPalette.mauve, gui = 'bold' }, padding = { left = 0 } },
             {
               function()
                 return '󱓳'
               end,
               cond = DictionaryIsActive,
-              color = { fg = '#a6e3a1' },
+              color = { fg = cattpuccinPalette.green },
             },
             {
               function()
                 return '󰪗'
               end,
               cond = DictionaryIsInactive,
-              color = { fg = '#f38ba8' },
+              color = { fg = cattpuccinPalette.red },
             },
             {
               GetCurrentSpellLang,
               cond = DictionaryIsActive,
-              color = { fg = '#a6e3a1' },
+              color = { fg = cattpuccinPalette.green },
               padding = { left = 0, right = 0 },
             },
             {
