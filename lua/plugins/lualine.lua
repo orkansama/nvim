@@ -70,6 +70,19 @@ return {
             },
           },
           lualine_b = {
+            {
+              'lsp_status',
+              icon = '',
+              symbols = {
+                spinner = {},
+                done = '',
+                separator = ' | ',
+              },
+              ignore_lsp = { 'stylua' },
+              separator = { left = '' },
+              show_name = true,
+            },
+            { 'diagnostics' },
             { 'branch', separator = { left = '', right = '' } },
           },
           lualine_c = {
@@ -88,6 +101,7 @@ return {
               end,
               cond = DictionaryIsActive,
               color = { fg = cattpuccinPalette.green },
+              separator = { left = '', right = '' },
             },
             {
               function()
@@ -95,6 +109,7 @@ return {
               end,
               cond = DictionaryIsInactive,
               color = { fg = cattpuccinPalette.red },
+              separator = { left = '', right = '' },
             },
             {
               GetCurrentSpellLang,
@@ -102,18 +117,6 @@ return {
               color = { fg = cattpuccinPalette.green },
               padding = { left = 0, right = 0 },
             },
-            {
-              'lsp_status',
-              icon = '',
-              symbols = {
-                spinner = {},
-                done = '',
-                separator = ' | ',
-              },
-              ignore_lsp = { 'stylua' },
-              show_name = true,
-            },
-            { 'diagnostics' },
             { 'filetype', separator = { right = '' }, left_padding = 2 },
           },
           lualine_z = {},
