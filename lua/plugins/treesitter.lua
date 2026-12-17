@@ -54,6 +54,11 @@ return {
         require('nvim-treesitter-textobjects.move').goto_previous_start('@class.outer', 'textobjects')
         vim.cmd 'normal! zz'
       end, { desc = 'Tresitter: Prev Class' })
+
+      vim.keymap.set({ 'x', 'o' }, 'av', function()
+        vim.fn.search ';'
+        require('vim.treesitter._select').select_parent(vim.v.count1)
+      end, { desc = 'Around C# Node' })
     end,
   },
 }
