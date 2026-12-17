@@ -1,7 +1,7 @@
 return {
   {
     'nvim-lualine/lualine.nvim',
-    dependencies = { 'nvim-tree/nvim-web-devicons', 'f-person/git-blame.nvim', 'yavorski/lualine-macro-recording.nvim' },
+    dependencies = { 'nvim-tree/nvim-web-devicons', 'f-person/git-blame.nvim', },
     config = function()
       function get_last_search_from_register()
         local last_search = vim.fn.getreg '/'
@@ -80,7 +80,6 @@ return {
             { git_blame.get_current_blame_text, cond = git_blame.is_blame_text_available, color = { fg = cattpuccinPalette.text } },
           },
           lualine_y = {
-            { 'macro_recording' },
             { get_last_search_from_register, color = { fg = cattpuccinPalette.mauve, gui = 'bold' } },
             { 'searchcount', color = { fg = cattpuccinPalette.mauve, gui = 'bold' }, padding = { left = 0 } },
             {
