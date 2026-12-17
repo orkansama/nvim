@@ -11,12 +11,12 @@ return {
       provider = 'claude',
       virtualtext = {
         debounce = 0,
-        auto_trigger_ft = { '*' },
+        auto_trigger_ft = {},
         keymap = {
           accept = '<C-y>',
           dismiss = '<C-l>',
-          next = '+v',
-          prev = 'üv',
+          next = '+y',
+          prev = 'üy',
         },
       },
       provider_options = {
