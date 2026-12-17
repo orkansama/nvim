@@ -70,19 +70,7 @@ return {
             },
           },
           lualine_b = {
-            {
-              'lsp_status',
-              icon = '',
-              symbols = {
-                spinner = {},
-                done = '',
-                separator = ' | ',
-              },
-              ignore_lsp = { 'stylua' },
-              separator = { left = '' },
-              show_name = true,
-            },
-            { 'diagnostics' },
+            { 'diagnostics', separator = { left = '', right = '' } },
             { 'branch', separator = { left = '', right = '' } },
           },
           lualine_c = {
