@@ -13,6 +13,31 @@ return {
     local dap = require 'dap'
     local dapui = require 'dapui'
 
+    dap.adapters.coreclr = {
+      type = 'executable',
+      command = 'netcoredbg',
+      args = { '--interpreter=vscode' },
+    }
+
+    dap.configurations.cs = {
+      {
+        name = '.NET Core Attach',
+        type = 'coreclr',
+        request = 'attach',
+        processId = function()
+          local cwd = vim.uv.cwd()
+          return require('dap.utils').pick_process {
+            filter = function(proc)
+              return vim.startswith(proc.name, cwd)
+            end,
+            label = function(proc)
+              return vim.fs.basename(proc.name)
+            end,
+          }
+        end,
+      },
+    }
+
     vim.fn.sign_define('DapBreakpoint', { text = '', texthl = 'DiagnosticError' })
     vim.fn.sign_define('DapStopped', { text = '→', texthl = 'DiagnosticError' })
     vim.fn.sign_define('DapBreakpointRejected', { text = 'R', texthl = 'DiagnosticError' })
@@ -48,6 +73,6 @@ return {
       dapui.close()
     end
 
-     require 'debug.dap-keymaps'()
+    require 'debug.dap-keymaps'()
   end,
 }

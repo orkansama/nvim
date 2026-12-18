@@ -3,7 +3,7 @@ return function()
   local dapui = require 'dapui'
 
   function attachDebugger()
-    vim.cmd 'Dotnet debug attach'
+    dap.run(dap.configurations.cs[1])
   end
 
   function startApplication()

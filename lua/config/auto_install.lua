@@ -26,6 +26,11 @@ vim.api.nvim_create_autocmd('User', {
             },
             filetypes = {},
           },
+          {
+            'netcoredbg',
+            dependencies = {},
+            filetypes = {},
+          },
         },
       }
     end
