@@ -20,8 +20,8 @@ return {
         keymap = {
           accept = '<C-y>',
           dismiss = '<C-l>',
-          next = '+y',
-          prev = 'üy',
+          next = '<C-j>',
+          prev = '<C-k>',
         },
       },
 
