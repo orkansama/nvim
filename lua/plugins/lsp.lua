@@ -10,19 +10,11 @@ local plugins = {
   },
 }
 
-local telescope = require 'telescope.builtin'
-local telescopeThemes = require 'telescope.themes'
-
-local telescopeOpts = {
-  layout_strategy = 'vertical',
-  sorting_strategy = 'ascending',
-  layout_config = {
-    prompt_position = 'top',
-  },
-}
+local builtin = require 'telescope.builtin'
+local themes = require 'telescope.themes'
 
 vim.keymap.set('n', '<leader>q', function()
-  telescope.diagnostics(telescopeThemes.get_ivy {
+  builtin.diagnostics(themes.get_ivy {
     bufnr = 0,
     disable_coordinates = true,
     sort_by = 'severity',
@@ -30,17 +22,13 @@ vim.keymap.set('n', '<leader>q', function()
 end, { desc = 'LSP Error List' })
 
 vim.keymap.set('n', 'grr', function()
-  telescope.lsp_references(vim.deepcopy(telescopeOpts))
+  builtin.lsp_references(themes.get_dropdown {
+    path_display = { 'filename_first' },
+  })
 end, { desc = 'LSP References' })
 
-vim.keymap.set('n', 'grd', function()
-  telescope.lsp_definitions(vim.deepcopy(telescopeOpts))
-end, { desc = 'LSP Definitions' })
-
-vim.keymap.set('n', 'gri', function()
-  telescope.lsp_implementations(vim.deepcopy(telescopeOpts))
-end, { desc = 'LSP implementation' })
-
+vim.keymap.set('n', 'grd', builtin.lsp_definitions, { desc = 'LSP Definitions' })
+vim.keymap.set('n', 'gri', builtin.lsp_implementations, { desc = 'LSP implementation' })
 vim.keymap.set('n', 'grn', vim.lsp.buf.rename, { desc = 'LSP Rename' })
 vim.keymap.set('n', 'gra', vim.lsp.buf.code_action, { desc = 'LSP Action' })
 vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'LSP Hover' })
