@@ -46,6 +46,8 @@ vim.keymap.set('n', 'üq', ':cprev<CR>zz', { desc = 'Prev in Quickfix-List', sil
 
 local function csharp_tester()
   local listOfTests = vim.fn.systemlist 'find *.Test -name "*.cs" -not -path "*/bin/*" -not -path "*/obj/*"'
+  table.insert(listOfTests, 1, 'Test All')
+
   local snacks = require 'snacks'
   snacks.picker.select(listOfTests, {
     prompt = 'Select Test',
@@ -57,17 +59,31 @@ local function csharp_tester()
     local testFileName = vim.fn.fnamemodify(pickedTest, ':t:r')
 
     vim.cmd('botright ' .. math.floor(vim.o.lines * 0.4) .. 'new')
-    vim.fn.jobstart('dotnet test --filter "' .. testFileName .. '"', {
-      term = true,
+    if pickedTest == 'Test All' then
+      vim.fn.jobstart('dotnet test', {
+        term = true,
 
-      on_stdout = function()
-        vim.cmd 'startinsert'
-      end,
+        on_stdout = function()
+          vim.cmd 'startinsert'
+        end,
 
-      on_exit = function()
-        vim.cmd 'stopinsert'
-      end,
-    })
+        on_exit = function()
+          vim.cmd 'stopinsert'
+        end,
+      })
+    else
+      vim.fn.jobstart('dotnet test --filter "' .. testFileName .. '"', {
+        term = true,
+
+        on_stdout = function()
+          vim.cmd 'startinsert'
+        end,
+
+        on_exit = function()
+          vim.cmd 'stopinsert'
+        end,
+      })
+    end
   end)
 end
 
