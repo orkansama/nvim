@@ -11,24 +11,6 @@ return {
         apply_value_converters = false,
         mem_cpu_usage = false,
       },
-      test_runner = {
-        mappings = {
-          run = { lhs = '<leader>r', desc = 'run test' },
-          run_all = { lhs = '<leader>R', desc = 'run all tests' },
-          debug_test = { lhs = 'td', desc = 'debug test' },
-          go_to_file = { lhs = 'ti', desc = 'go to file' },
-          next_failure = { lhs = '*g', desc = 'jump to next failing test' },
-          prev_failure = { lhs = 'üg', desc = 'jump to previous failing test' },
-          refresh_testrunner = { lhs = 'U', desc = 'refresh testrunner' },
-          expand = { lhs = 'o', desc = 'expand' },
-
-          cancel = { lhs = 'c', desc = 'cancel in-flight operation' },
-          close = { lhs = 'q', desc = 'close testrunner' },
-          collapse_all = { lhs = 'W', desc = 'collapse all' },
-        },
-      },
     }
-
-    vim.keymap.set('n', '<leader>t', '<cmd>Dotnet testrunner<CR>')
   end,
 }
