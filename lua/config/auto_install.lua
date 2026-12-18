@@ -8,6 +8,7 @@ vim.api.nvim_create_autocmd('User', {
       vim.cmd.TSInstall 'lua'
       vim.cmd.TSInstall 'c_sharp'
       vim.cmd.TSInstall 'gitcommit'
+      vim.cmd.TSInstall 'markdown'
     end
 
     if masonIsLoaded then
