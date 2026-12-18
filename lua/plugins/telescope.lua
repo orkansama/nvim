@@ -26,9 +26,21 @@ return {
       local builtin = require 'telescope.builtin'
       local themes = require 'telescope.themes'
 
-      vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = 'Search Find Files' })
+      vim.keymap.set('n', '<leader>sf', function()
+        builtin.find_files(themes.get_dropdown {
+          previewer = false,
+          path_display = { 'filename_first' },
+        })
+      end, { desc = 'Search Find Files' })
+
       vim.keymap.set('n', '<leader>sc', builtin.resume, { desc = 'Search Resume' })
-      vim.keymap.set('n', '<leader>s.', builtin.buffers, { desc = 'Search Open Buffers' })
+
+      vim.keymap.set('n', '<leader>s.', function()
+        builtin.buffers(themes.get_dropdown {
+          previewer = false,
+          path_display = { 'filename_first' },
+        })
+      end, { desc = 'Search Open Buffers' })
 
       vim.keymap.set('n', '<leader>sb', function()
         builtin.current_buffer_fuzzy_find(themes.get_cursor { layout_config = { width = 150 } })
