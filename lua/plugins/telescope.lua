@@ -14,6 +14,7 @@ return {
         extensions = {
           fzf = {},
           frecency = {
+            auto_validate = false,
             matcher = 'fuzzy',
             hide_current_buffer = true,
             show_unindexed = false,
