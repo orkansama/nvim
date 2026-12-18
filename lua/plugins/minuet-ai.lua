@@ -16,7 +16,8 @@ return {
     require('minuet').setup {
       provider = 'openai_fim_compatible',
       virtualtext = {
-        auto_trigger_ft = {},
+        auto_trigger_ignore_ft = { 'terminal', 'TelescopePrompt' },
+        auto_trigger_ft = { '*' },
         keymap = {
           accept = '<C-y>',
           dismiss = '<C-l>',
