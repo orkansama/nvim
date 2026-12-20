@@ -4,9 +4,18 @@ local plugins = {
     dependencies = {
       { 'mason-org/mason.nvim', opts = {} },
       { 'neovim/nvim-lspconfig', dependencies = { 'nvim-telescope/telescope.nvim' } },
-      { 'owallb/mason-auto-install.nvim' },
+      {
+        'owallb/mason-auto-install.nvim',
+        opts = {
+          packages = {
+            { 'roslyn-language-server', filetypes = {} },
+            { 'lua-language-server', dependencies = { 'stylua' }, filetypes = {} },
+            { 'netcoredbg', dependencies = {}, filetypes = {} },
+          },
+        },
+      },
     },
-    opts = {},
+    opts = {}
   },
 }
 
@@ -38,7 +47,6 @@ vim.keymap.set('n', '<leader>f', function()
   vim.lsp.buf.format()
 end)
 
--- Misc
 vim.keymap.set('n', '+g', function()
   vim.diagnostic.jump { count = 1, float = true }
   vim.cmd 'normal! zz'
@@ -65,6 +73,5 @@ vim.lsp.config('roslyn_ls', {
     },
   },
 })
----
 
 return plugins
