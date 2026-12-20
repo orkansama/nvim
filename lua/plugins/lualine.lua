@@ -1,8 +1,16 @@
 return {
   {
     'nvim-lualine/lualine.nvim',
-    dependencies = { 'nvim-tree/nvim-web-devicons', 'f-person/git-blame.nvim', },
+    dependencies = { 'nvim-tree/nvim-web-devicons', 'f-person/git-blame.nvim' },
     config = function()
+      function buffer_is_not_terminal()
+        return vim.bo[0].buftype ~= 'terminal'
+      end
+
+      function count_lines_in_current_buffer()
+        return vim.api.nvim_buf_line_count(0)
+      end
+
       function get_last_search_from_register()
         local last_search = vim.fn.getreg '/'
         return last_search
@@ -82,6 +90,13 @@ return {
           lualine_y = {
             { get_last_search_from_register, color = { fg = cattpuccinPalette.mauve, gui = 'bold' } },
             { 'searchcount', color = { fg = cattpuccinPalette.mauve, gui = 'bold' }, padding = { left = 0 } },
+            {
+              function()
+                return count_lines_in_current_buffer()
+              end,
+              separator = { left = '', right = '' },
+              cond = buffer_is_not_terminal,
+            },
             {
               function()
                 return '󱓳'
