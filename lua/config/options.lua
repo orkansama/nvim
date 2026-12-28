@@ -54,24 +54,4 @@ vim.opt.winborder = 'rounded'
 
 vim.opt.showmode = true
 
-local dictionary_languages = {
-  'markdown',
-  'text',
-  'gitcommit',
-  '',
-}
-vim.api.nvim_create_autocmd('BufWinEnter', {
-  callback = function()
-    if vim.tbl_contains(dictionary_languages, vim.bo.filetype) and vim.bo.buftype ~= 'terminal' then
-      vim.opt_local.spell = true
-    end
-  end,
-})
-
-vim.api.nvim_create_autocmd('TermOpen', {
-  callback = function()
-    vim.opt_local.spell = false
-  end,
-})
-
 vim.opt.spelllang = { 'de_de' }
